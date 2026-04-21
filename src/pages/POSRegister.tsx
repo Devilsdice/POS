@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { Menu, Wifi, WifiOff, ShoppingCart, RefreshCw, CreditCard, Banknote } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Wifi, WifiOff, ShoppingCart, RefreshCw, CreditCard, Banknote } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import { useSyncStore } from '../store/useSyncStore';
 import { db, Product } from '../lib/dexie';
 
 const POSRegister = () => {
-  const { items, addItem, removeItem, updateQuantity, total, clearCart } = useCartStore();
+  const { items, addItem, updateQuantity, total, clearCart } = useCartStore();
   const { isOnline, isSyncing, syncDown, syncUp } = useSyncStore();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
